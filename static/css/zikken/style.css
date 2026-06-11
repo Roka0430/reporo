@@ -1,0 +1,80 @@
+/*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+表紙
+*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*/
+@page: first {
+  @bottom-center {
+    content: none;
+  }
+}
+
+.cover p {
+  font-size: 12pt;
+  min-height: 16pt;
+  white-space: nowrap;
+}
+
+/* 表題 */
+.c__title {
+  padding-bottom: 2pt;
+  font-size: 16pt;
+  font-weight: normal;
+  text-align: center;
+  line-height: 1.3em;
+  letter-spacing: -0.35pt;
+}
+
+.c__indent {
+  padding-left: 11.6mm;
+}
+.c__flex {
+  display: flex;
+}
+.c__low {
+  min-height: 14pt;
+}
+
+/* underline */
+.c__ul {
+  border-bottom: solid 1.5pt black;
+}
+
+/* padding-right */
+.c__pr-1 {
+  padding-right: 12pt;
+}
+.c__pr-2 {
+  padding-right: 24pt;
+}
+.c__pr-3 {
+  padding-right: 36pt;
+}
+
+/* padding-left */
+.c__pl-1 {
+  padding-left: 12pt;
+}
+.c__pl-2 {
+  padding-left: 24pt;
+}
+.c__pl-4 {
+  padding-left: 48pt;
+}
+
+/* margin-top */
+.c__mt-1 {
+  margin-top: 16pt;
+}
+.c__mt-2 {
+  margin-top: 32pt;
+}
+.c__mt-3 {
+  margin-top: 48pt;
+}
+.c__mt-4 {
+  margin-top: 64pt;
+}
+
+/* margin-right */
+.c__mr-2 {
+  margin-right: 32pt;
+}

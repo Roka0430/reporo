@@ -1,0 +1,15 @@
+{
+  "zikken": [
+    { "key_ja": "名前", "key": "name", "type": "str" },
+    { "key_ja": "表題", "key": "main_title", "type": "str" },
+    { "key_ja": "実験題目", "key": "experiment_title", "type": "str" },
+    { "key_ja": "指導教員", "key": "supervisor", "type": "str" },
+    { "key_ja": "実験日", "key": "experiment_date", "type": "json" },
+    { "key_ja": "提出締切日", "key": "submission_deadline_date", "type": "str" },
+    { "key_ja": "受理最終日", "key": "final_acceptance_date", "type": "str" },
+    { "key_ja": "提出日", "key": "submission_date", "type": "str" },
+    { "key_ja": "報告者", "key": "reporter", "type": "str" },
+    { "key_ja": "共同実験者", "key": "collaborator", "type": "json" }
+  ],
+  "default": [{ "key_ja": "名前", "key": "name", "type": "str" }]
+}

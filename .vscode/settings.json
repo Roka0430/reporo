@@ -1,0 +1,141 @@
+{
+  "[plaintext]": {
+    "editor.wordWrap": "on"
+  },
+  "highlight.regexes": {
+    "(%%%.*)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#e5c07b"
+        }
+      ]
+    },
+    "(\n＃.*)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#98c379"
+        }
+      ]
+    },
+    "(\n～～～)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#ffca27"
+        }
+      ]
+    },
+    "(\nーーー)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#61afef"
+        }
+      ]
+    },
+    "(\n＝＝＝)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#61afef"
+        }
+      ]
+    },
+    "(\n＊＊＊.*)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "color": "#61afef"
+        }
+      ]
+    },
+    "((?<=\r\n)！！！\\r?\\n[\\s\\S]*?(?<=\r\n)！！！)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "isWholeLine": true,
+          "color": "#e06c75",
+          "backgroundColor": "#e06c7520",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "((?<=\r\n)！(?!！).*)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "isWholeLine": true,
+          "color": "#e06c75",
+          "backgroundColor": "#e06c7520",
+          "fontStyle": "italic"
+        }
+      ]
+    },
+    "((?<=\r\n)＠(?=\r\n))()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "backgroundColor": "#ffca2720",
+          "isWholeLine": true,
+          "after": {
+            "contentText": "New Page",
+            "margin": "0 0 0 1em",
+            "color": "#ffca27"
+          }
+        }
+      ]
+    },
+    "((?<=\r\n)　(?=\r\n))()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "backgroundColor": "#ffca2720",
+          "isWholeLine": true,
+          "after": {
+            "contentText": "Blank Line",
+            "margin": "0 0 0 1em",
+            "color": "#ffca27"
+          }
+        }
+      ]
+    },
+    "((?<=\r\n) (?=\r\n))()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "backgroundColor": "#ffca2720",
+          "isWholeLine": true,
+          "after": {
+            "contentText": "Half Blank Line",
+            "margin": "0 0 0 1em",
+            "color": "#ffca27"
+          }
+        }
+      ]
+    },
+    "((?<=\r\n)Image(?=\r\n|｛))()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "backgroundColor": "#61afef20",
+          "isWholeLine": true,
+          "after": {
+            "contentText": "Image｛パス｝｛説明｝｛CSS｝",
+            "margin": "0 0 0 1em",
+            "color": "#61afef"
+          }
+        }
+      ]
+    },
+    "(＿.*?＿)()": {
+      "filterFileRegex": ".*\\.txt",
+      "decorations": [
+        {
+          "textDecoration": "underline #ffca27"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,249 @@
+/* 
+"MS Gothic"
+"MS Mincho"
+"CMU Typewriter Text", "Bizin Gothic Discord"
+"Times New Roman"
+*/
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("HG-Gothic-E"), local("Meiryo Bold");
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: "MS Gothic";
+  src: local("MS Gothic");
+  font-weight: normal;
+}
+
+@page {
+  size: A4;
+  margin: 25mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+    font-family: "MS Mincho", sans-serif;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-synthesis: weight style;
+}
+
+body {
+  font-size: 10.5pt;
+  font-family: "MS Mincho", sans-serif;
+}
+
+/* フォント */
+.font-gothic {
+  font-family: "MS Gothic", sans-serif;
+}
+.font-mincho {
+  font-family: "MS Mincho", sans-serif;
+}
+.font-code {
+  font-family: "CMU Typewriter Text", "Bizin Gothic Discord", sans-serif;
+}
+.font-serif {
+  font-family: "Times New Roman", sans-serif;
+}
+
+/* 改ページ */
+.break {
+  break-before: page;
+}
+
+/* 空行 */
+.blank {
+  height: 14pt;
+}
+.blank-half {
+  height: 7px;
+}
+
+/* セパレータ */
+.separator {
+  margin-top: 10pt;
+  margin-bottom: 10pt;
+  border-top: solid 0.8pt black;
+}
+
+/* 太字 */
+.content *[data-text] {
+  position: relative;
+}
+
+.content *[data-text]::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(0.2px, 0);
+  color: black;
+  z-index: -1;
+  white-space: nowrap;
+}
+
+.content *[data-text]::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(0.4px, 0.1px);
+  color: black;
+  z-index: -1;
+  white-space: nowrap;
+}
+
+/* 見出し */
+.content h2 {
+  margin-bottom: 6pt;
+  font-size: 12pt;
+  font-weight: bold;
+  font-family: "MS Gothic", sans-serif;
+  letter-spacing: 0.9px;
+}
+
+.content h3 {
+  margin-bottom: 6pt;
+  font-size: 12pt;
+  font-weight: normal;
+  font-family: "MS Gothic", sans-serif;
+}
+
+.content h4 {
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  font-size: 10.5pt;
+  font-weight: bold;
+  font-family: "MS Gothic", sans-serif;
+}
+
+.content *:not(.break, .blank, .blank-half, h2, h3, h4) + h2,
+.content *:not(.break, .blank, .blank-half, h2, h3, h4) + h3 {
+  margin-top: 24pt;
+}
+
+.content *:not(.break, .blank, .blank-half, h2, h3, h4) + h4 {
+  margin-top: 12pt;
+}
+
+/* 箇条書き */
+.content li {
+  position: relative;
+  margin: 0 0 0.4em 1.2em;
+  padding: 0 0 0 0.8em;
+  list-style-type: none;
+}
+
+.content li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 3pt;
+  height: 3pt;
+  border-radius: 50%;
+  background: black;
+}
+
+.content p + li {
+  margin-top: 0.4em;
+}
+
+/* 本文 */
+.content p {
+  line-height: 14pt;
+}
+
+.content b {
+  text-shadow: 0.3px 0 0 black 0.6px 0 0 black;
+}
+
+/* ボーダーボックス */
+.box {
+  padding: 8pt;
+  border: solid 1px black;
+  border-radius: 8pt;
+}
+
+/* フレックスボックス */
+.flex {
+  display: flex;
+  /* justify-content: space-around; */
+  /* justify-content: space-evenly; */
+  justify-content: center;
+  align-items: center;
+}
+
+/* コードボックス */
+.code {
+  padding: 5.5pt 0 5pt 0;
+  border: solid 1px black;
+  border-radius: 4pt;
+  font-family: "CMU Typewriter Text", "Bizin Gothic Discord", sans-serif;
+  line-height: 14pt;
+}
+
+.code p {
+  padding: 0 8pt;
+  white-space: pre;
+}
+
+.code p:empty::after {
+  content: "　";
+}
+
+.code-rn {
+  counter-set: code-row-count 0;
+}
+
+.code-rn p {
+  counter-increment: code-row-count 1;
+}
+
+.code-rn p:before {
+  content: counter(code-row-count);
+  display: inline-block;
+  width: 15pt;
+  padding-right: 10pt;
+  text-align: right;
+}
+
+.code .separator {
+  margin-top: 5pt;
+  margin-bottom: 5pt;
+}
+
+/* 画像 */
+figure {
+  text-align: center;
+}
+figcaption {
+  margin-top: 5pt;
+}
+
+/* インラインコード */
+.inline-code {
+  margin: 0 1pt;
+  font-family: "CMU Typewriter Text", "Bizin Gothic Discord", sans-serif;
+  text-align: center;
+  line-height: 1em;
+}
+
+.inline-center {
+  display: inline-block;
+  text-align: center;
+}
+
+.comment-block {
+  /* display: none; */
+  background: red;
+}

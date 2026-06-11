@@ -1,0 +1,156 @@
+[
+  {
+    "type": "BLOCK",
+    "start": ["<div"],
+    "pattern": "^！！！(.*?)！！！$",
+    "repl": "",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "BLOCK",
+    "start": [],
+    "pattern": "^！.*?$",
+    "repl": "",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<div"],
+    "pattern": "^＠$",
+    "repl": "<div class='break'></div>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<div"],
+    "pattern": "^ $",
+    "repl": "<div class='blank-half'></div>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<div"],
+    "pattern": "^　$",
+    "repl": "<div class='blank'></div>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<div"],
+    "pattern": "^～～～$",
+    "repl": "<div class='separator'></div>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<h4"],
+    "pattern": "^＃＃＃\\s*(.*?)$",
+    "repl": "<h4 data-text='\\1'>\\1</h4>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<h3"],
+    "pattern": "^＃＃\\s*(.*?)$",
+    "repl": "<h3>\\1</h3>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<h2"],
+    "pattern": "^＃\\s*(.*?)$",
+    "repl": "<h2 data-text='\\1'>\\1</h2>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<figure", "</figure>"],
+    "pattern": "^Image｛(.*?)｝｛(.*?)｝｛(.*?)｝$",
+    "repl": "<figure><img src='\\1' alt='\\2' style='\\3'><figcaption>\\2</figcaption></figure>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<figure", "</figure>"],
+    "pattern": "^Image｛(.*?)｝｛(.*?)｝$",
+    "repl": "<figure><img src='\\1' alt='\\2'><figcaption>\\2</figcaption></figure>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
+    "pattern": "^＝＝＝｛(.*?)｝(.*?)＝＝＝$",
+    "repl": "<section class='flex' style='\\1'>\\2</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
+    "pattern": "^＝＝＝(.*?)＝＝＝$",
+    "repl": "<section class='flex'>\\1</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
+    "pattern": "^ーーー(.*?)ーーー$",
+    "repl": "<section class='box'>\\1</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
+    "pattern": "^＊＊＊＃(.*?)＊＊＊$",
+    "repl": "<section class='code code-rn'>\\1</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
+    "pattern": "^＊＊＊(.*?)＊＊＊$",
+    "repl": "<section class='code'>\\1</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "BLOCK",
+    "start": ["<li"],
+    "pattern": "^ー\\s*(.*?)$",
+    "repl": "<li>\\1</li>",
+    "flags": ["MULTILINE"]
+  },
+  {
+    "type": "INLINE",
+    "start": [],
+    "pattern": "＊(.*?)＊",
+    "repl": "<b data-text='\\1'>\\1</b>",
+    "flags": ["NONE"]
+  },
+  {
+    "type": "INLINE",
+    "start": [],
+    "pattern": "＿(.*?)＿",
+    "repl": "<u>\\1</u>",
+    "flags": ["NONE"]
+  },
+  {
+    "type": "INLINE",
+    "start": [],
+    "pattern": "＄(.*?)＄",
+    "repl": "<span class='inline-code'>\\1</span>",
+    "flags": ["NONE"]
+  },
+  {
+    "type": "INLINE",
+    "start": [],
+    "pattern": "＃｛(.*?)｝(.*?)＃",
+    "repl": "<span style='color: \\1;'>\\2</span>",
+    "flags": ["NONE"]
+  },
+  {
+    "type": "INLINE",
+    "start": [],
+    "pattern": "％(.*?)％",
+    "repl": "<span class='inline-center'>\\1</span>",
+    "flags": ["NONE"]
+  }
+]

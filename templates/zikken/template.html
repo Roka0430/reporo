@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>{{ name }}</title>
+  </head>
+  <body>
+    <div class="cover font-gothic">
+      <h1 class="c__title c__mt-1">{{ main_title }}</h1>
+      <p class="c__mt-2">実験題目</p>
+      <p class="c__pl-4"><span class="c__ul c__pl-1 c__pr-1">{{ experiment_title }}</span></p>
+      <p class="c__mt-1">指導教員</p>
+      <p class="c__pl-4"><span class="c__ul c__pl-1 c__pr-1">{{ supervisor }}</span></p>
+      <div class="c__mt-2 c__indent">
+        <div class="c__flex">
+          <p class="c__mt-1">実験日</p>
+          <div>
+            {% for date in experiment_date %}
+            <p class="c__pl-1 c__mt-1"><span class="c__ul">{{ date }}</span></p>
+            {% endfor %}
+          </div>
+        </div>
+        <p class="c__mt-2">レポート</p>
+        <p class="c__low"><span class="c__pr-1">提出締切日</span><span class="c__ul">{{ submission_deadline_date }}</span></p>
+        <p class="c__mt-1">レポート</p>
+        <p class="c__low"><span class="c__pr-1">受理最終日</span><span class="c__ul">{{ final_acceptance_date }}</span></p>
+        <p class="c__mt-1">レポート</p>
+        <p class="c__low"><span class="c__pr-3">提出日</span><span class="c__ul">{{ submission_date }}</span></p>
+        <p class="c__mt-4"><span class="c__pr-1">報告者</span><span class="c__pl-2 c__pr-2 c__ul">{{ reporter }}</span></p>
+        <div class="c__flex c__mt-1">
+          <p class="c__pr-1 c__mt-1">共同実験者</p>
+          <div>
+            {% for collabs in collaborator %}
+            <p class="c__mt-1">
+              {% for collab in collabs %}
+              <span class="c__pl-2 c__pr-2 c__ul c__mr-2">{{ collab }}</span>
+              {% endfor %}
+            </p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="break"></div>
+    <div class="content">{{ body | safe }}</div>
+  </body>
+</html>
