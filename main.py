@@ -17,23 +17,25 @@ def info(message: str):
     print(f"\033[36m{message}\033[0m")
 
 
-def main(filename: str):
+def main(filename: str, idx: int):
     try:
+        print(f"[{idx}] レポート作成中...")
         dp = DocumentParser.DocumentParser()
         format_, rendering_data = dp.parse_document(filename)
 
         hg = HTMLGenerator.HTMLGenerator()
         html = hg.generate_html(format_, rendering_data)
 
-        with open(r"C:\Workspace\Programming\Python\reporo\log\log.html", "w") as f:
+        log_path = r"C:\workspace\programming\python\reporo\log\log.html"
+        with open(log_path, "w", encoding="utf-8") as f:
             f.write(html)
 
         pg = PDFGenerator.PDFGenerator()
         pg.generate_pdf(format_, rendering_data["name"], html)
 
-        success("レポートの作成に成功しました！")
+        success(f"[{idx}] レポートの作成に成功しました！")
     except Exception as e:
-        error(f"レポートの作成に失敗しました\n{e}")
+        error(f"[{idx}] レポートの作成に失敗しました\n{e}")
 
 
 def monitoring():
@@ -41,15 +43,18 @@ def monitoring():
     watch_dir = str(current_dir / "documents")
 
     info("監視を開始しました")
+
+    i = 0
     try:
         for changes in watch(watch_dir):
+            i += 1
             for change_type, file_path in changes:
                 if change_type != Change.modified:
                     continue
                 if not file_path.endswith(".txt"):
                     continue
                 filename = os.path.splitext(os.path.basename(file_path))[0]
-                main(filename)
+                main(filename, i)
     except KeyboardInterrupt:
         info("監視を終了しました")
 

@@ -79,6 +79,13 @@
   {
     "type": "SECTION",
     "start": ["<section", "</section>"],
+    "pattern": "^＠Grid｛(.*?)｝(.*?)＠Grid$",
+    "repl": "<section class='grid' style='\\1'>\\2</section>",
+    "flags": ["MULTILINE", "DOTALL"]
+  },
+  {
+    "type": "SECTION",
+    "start": ["<section", "</section>"],
     "pattern": "^＝＝＝｛(.*?)｝(.*?)＝＝＝$",
     "repl": "<section class='flex' style='\\1'>\\2</section>",
     "flags": ["MULTILINE", "DOTALL"]

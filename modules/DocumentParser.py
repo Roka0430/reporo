@@ -1,5 +1,6 @@
 import re
 import json
+import html
 from pathlib import Path
 from modules import HTMLConverter
 
@@ -10,7 +11,7 @@ class DocumentParser:
 
     def parse_document(self, document_name: str) -> tuple[str, dict]:
         document_path = str(self._reporo_dir / "documents" / f"{document_name}.txt")
-        with open(document_path, "r") as f:
+        with open(document_path, "r", encoding="utf-8") as f:
             full_text = f.read()
 
         formats_data = self._get_formats_data()
@@ -51,12 +52,12 @@ class DocumentParser:
 
     def _get_formats_data(self):
         formats_path = str(self._reporo_dir / "static" / "data" / "formats.json")
-        with open(formats_path, "r") as f:
+        with open(formats_path, "r", encoding="utf-8") as f:
             formats_data = json.load(f)
         return formats_data
 
     def _get_rendering_notation(self):
         rendering_path = str(self._reporo_dir / "static" / "data" / "rendering.json")
-        with open(rendering_path, "r") as f:
+        with open(rendering_path, "r", encoding="utf-8") as f:
             rendering_notation = json.load(f)
         return rendering_notation

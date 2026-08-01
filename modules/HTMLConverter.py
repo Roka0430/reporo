@@ -47,6 +47,6 @@ class HTMLConverter:
 
     def _get_convert_notation(self) -> list:
         notation_path = str(self._reporo_dir / "static" / "data" / "notation.json")
-        with open(notation_path, "r") as f:
+        with open(notation_path, "r", encoding="utf-8") as f:
             parse_notation = json.load(f)
         return parse_notation
