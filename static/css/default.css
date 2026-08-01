@@ -118,7 +118,6 @@ body {
 }
 
 .content h4 {
-  margin-top: 12pt;
   margin-bottom: 6pt;
   font-size: 10.5pt;
   font-weight: bold;
@@ -132,6 +131,7 @@ body {
 
 .content *:not(.break, .blank, .blank-half, h2, h3, h4) + h4 {
   margin-top: 12pt;
+  background: red;
 }
 
 /* 箇条書き */
@@ -172,6 +172,11 @@ body {
   padding: 8pt;
   border: solid 1px black;
   border-radius: 8pt;
+}
+
+/* グリッドボックス */
+.grid {
+  display: grid;
 }
 
 /* フレックスボックス */
